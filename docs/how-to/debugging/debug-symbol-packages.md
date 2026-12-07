@@ -109,13 +109,9 @@ sudo apt-get install libc6-dbg
 
 This procedure will install the debug symbol package for a single package only. It is likely that the binary uses shared libraries in other packages, and their debug symbols may be needed in order to obtain a readable stack trace or perform other debugging tasks.
 
-### The debian-goodies tool
+### Find the debug symbol packages
 
-You can use the `find-dbgsym-packages` command from the `debian-goodies` package to find debug symbols for a core file, running PID or binary path.
-
-For a binary path it only finds debug symbols for the actual binary itself, and not any dynamically linked library dependencies or other libraries loaded at runtime. For that functionality to work you need to use either a core file or a running PID (which is the preferred method).
-
-This tool will find both `-dbg` and `-dbgsym` style packages. However it only finds debug symbols for APT repositories that are currently enabled and updated, so you need to ensure that you enable at least the `ddebs.ubuntu.com` archive as described above. For a Launchpad PPA or the Ubuntu Cloud Archive you need to add another source line with the component changed from `main` to `main/debug`:
+To find debug symbols for a core file, running PID or binary path, you can use the `find-dbgsym-packages` command from the `debian-goodies` package. Install the tool:
 
 ```{terminal}
 :copy:
@@ -124,13 +120,18 @@ This tool will find both `-dbg` and `-dbgsym` style packages. However it only fi
 :dir:
 sudo apt install debian-goodies
 ```
-```{terminal}
-:copy:
-:user:
-:host:
-:dir:
+
+For a binary path, `find-dbgsym-packages` only finds debug symbols for the actual binary itself, and not any dynamically linked library dependencies or other libraries loaded at runtime. For that, you need to use either a core file or a running PID (the preferred method).
+
+The command syntax:
+
+```text
 find-dbgsym-packages [core_path|running_pid|binary_path]
 ```
+
+This command will find both `-dbg` and `-dbgsym` style packages, but it only finds debug symbols for APT repositories that are currently enabled and updated, so you need to ensure that you enable at least the `ddebs.ubuntu.com` archive as described above.
+
+For a Launchpad PPA or the Ubuntu Cloud Archive you need to add another source line with the component changed from `main` to `main/debug`.
 
 ## "debs" versus "ddebs"
 
