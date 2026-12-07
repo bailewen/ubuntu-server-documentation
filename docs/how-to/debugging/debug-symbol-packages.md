@@ -123,7 +123,7 @@ sudo apt install debian-goodies
 
 For a binary path, `find-dbgsym-packages` only finds debug symbols for the actual binary itself, and not any dynamically linked library dependencies or other libraries loaded at runtime. For that, you need to use either a core file or a running PID (the preferred method).
 
-The command syntax:
+To find the packages, use the following command, substituting your core file path, PID, or binary path:
 
 ```text
 find-dbgsym-packages [core_path|running_pid|binary_path]
